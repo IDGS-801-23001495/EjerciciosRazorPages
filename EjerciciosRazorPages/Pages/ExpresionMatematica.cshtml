@@ -1,0 +1,24 @@
+﻿@page
+@model EjerciciosRazorPages.Pages.ExpresionMatematicaModel
+@{
+}
+
+<h2>Evaluación de Expresión (ax + by)ⁿ</h2>
+
+<form method="post">
+    <p>Valor de a: <input type="number" asp-for="a" required /></p>
+    <p>Valor de b: <input type="number" asp-for="b" required /></p>
+    <p>Valor de x: <input type="number" asp-for="x" required /></p>
+    <p>Valor de y: <input type="number" asp-for="y" required /></p>
+    <p>Potencia n: <input type="number" min="0" asp-for="n" required /></p>
+
+    <p><input type="submit" value="Evaluar Expresión" /></p>
+</form>
+
+@if (Model.Procesado)
+{
+    <div>
+        <strong>El resultado de la expresión es:</strong>
+        <span>@Model.Resultado</span>
+    </div>
+}

@@ -1,0 +1,35 @@
+﻿@page
+@model EjerciciosRazorPages.Pages.CifradoModel
+@{
+}
+
+<h2>Cifrado</h2>
+
+<form method="post">
+    <p>
+        Mensaje: 
+        <input type="text" asp-for="Mensaje" required style="text-transform: uppercase;" />
+    </p>   
+    <p>
+        Posiciones de desplazamiento (n): 
+        <input type="number" asp-for="Desplazamiento" min="1" value="3" required />
+    </p>
+    <p>
+        Acción a realizar:
+        <select asp-for="Accion">
+            <option value="cifrar">Codificar (Cifrar)</option>
+            <option value="decifrar">Decodificar (Decifrar)</option>
+        </select>
+    </p>
+    <p> 
+        <input type="submit" value="Procesar Mensaje" /> 
+    </p>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.Resultado))
+{
+    <div>
+        <strong>Texto Original:</strong> @Model.Mensaje <br />
+        <strong>Resultado (@Model.Accion):</strong> @Model.Resultado
+    </div>
+}
